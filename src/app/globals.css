@@ -740,6 +740,7 @@ pre,
   .ask-panel {
     width: calc(100vw - 1.5rem);
     max-height: calc(100dvh - 5rem);
+    background: var(--surface);
   }
   .ask-launcher {
     padding: 0.5rem 1rem;
@@ -838,6 +839,7 @@ pre,
   z-index: 5;
   max-width: 100%;
   margin-bottom: 1.5rem;
+  scrollbar-width: none;
   display: flex;
   gap: 0.25rem;
   align-items: center;
