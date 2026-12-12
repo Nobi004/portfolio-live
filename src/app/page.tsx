@@ -4,9 +4,11 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { ClockWidget } from "@/components/widgets/clock-widget";
 import { getAllPublishedProjectMeta } from "@/lib/projects";
 import { getAllPublishedResearchMeta } from "@/lib/research";
+import { getAllPublishedArticleMeta } from "@/lib/writing";
 
 export default async function HomePage() {
   const research = await getAllPublishedResearchMeta();
+  const hasWriting = (await getAllPublishedArticleMeta()).length > 0;
   const featured = (await getAllPublishedProjectMeta()).filter((p) => p.featured);
   const [flagship, ...restFeatured] = featured;
   return (
@@ -16,8 +18,8 @@ export default async function HomePage() {
         <h1 id="hero-heading">Building intelligent systems that work beyond the prototype.</h1>
         <p className="hero-rule" aria-hidden="true" />
         <p className="hero-sub">
-          AI Engineer focused on agentic systems, applied machine learning, document intelligence,
-          and production software architecture.
+          AI Engineer who builds LLM systems end to end (agents, RAG, document AI and the
+          software around them) and has led a 14-person client delivery team.
         </p>
         <p className="hero-actions">
           <Link href="/projects" className="button button-primary">
@@ -27,7 +29,10 @@ export default async function HomePage() {
             Get in touch
           </Link>
         </p>
-        <p className="hero-note">Dhaka, Bangladesh · Open to relevant AI engineering opportunities</p>
+        <p className="hero-note">
+          Dhaka, Bangladesh (UTC+6) · Open to remote AI engineering roles and to onsite or hybrid
+          roles in Dhaka
+        </p>
       </GlassCard>
 
       <GlassCard className="widget-clock-tile">
@@ -35,8 +40,18 @@ export default async function HomePage() {
       </GlassCard>
 
       <GlassCard labelledBy="highlights-heading">
-        <h2 id="highlights-heading">Verified highlights</h2>
+        <h2 id="highlights-heading">Highlights</h2>
         <ul className="entry-list">
+          <li>
+            <h3>
+              <Link href="/about">Team Lead &amp; AI Developer at Join Venture AI (Betopia Group)</Link>
+            </h3>
+            <p className="entry-meta">May 2025 – Apr 2026 · Dhaka</p>
+            <p className="clamp-3">
+              Led a 14-person team across backend, frontend, mobile, AI and QA; ran client
+              discovery, scoping and delivery for international clients and built the AI features.
+            </p>
+          </li>
           <li>
             <h3>
               <Link href="/research/insulator-fault-detection">
@@ -46,14 +61,14 @@ export default async function HomePage() {
             <p className="entry-meta">IEEE ICEESI 2026 · DOI 10.1109/iceesi68020.2026.11583598</p>
             <p className="clamp-3">
               An interpretable attention-guided hybrid framework for power line insulator fault
-              detection, with citation verified against the publisher record.
+              detection.
             </p>
           </li>
           <li>
             <h3>
               <a href="https://github.com/Nobi004">Public engineering work on GitHub</a>
             </h3>
-            <p className="entry-meta">github.com/Nobi004 · identity confirmed</p>
+            <p className="entry-meta">github.com/Nobi004</p>
             <p className="clamp-3">
               Applied machine learning, document tooling, computer vision experiments, and this
               portfolio&apos;s own codebase — all public and inspectable.
@@ -175,13 +190,22 @@ export default async function HomePage() {
               <Link href="/contact">All contact options</Link>
             </p>
           </section>
-          <section aria-labelledby="writing-heading">
-            <h3 id="writing-heading">Writing</h3>
-            <p>
-              Technical articles on agent architecture and evaluation are under review and will
-              appear here once verified. <Link href="/writing">Writing archive</Link>
-            </p>
-          </section>
+          {hasWriting ? (
+            <section aria-labelledby="writing-heading">
+              <h3 id="writing-heading">Writing</h3>
+              <p>
+                Notes on agent architecture and evaluation. <Link href="/writing">Writing archive</Link>
+              </p>
+            </section>
+          ) : (
+            <section aria-labelledby="experience-heading">
+              <h3 id="experience-heading">Experience</h3>
+              <p>
+                Independent AI engineer since May 2026 (CareerOS, AURA). Before that, team lead and
+                AI developer at Join Venture AI (Betopia Group). <Link href="/about">Full history</Link>
+              </p>
+            </section>
+          )}
         </div>
       </GlassCard>
     </div>

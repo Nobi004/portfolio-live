@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SystemGlyph } from "@/components/diagrams/system-glyph";
 
-export function SiteFooter() {
+export function SiteFooter({ showWriting = false }: { showWriting?: boolean }) {
   return (
     <footer className="site-footer">
       <div className="site-shell">
@@ -19,9 +19,11 @@ export function SiteFooter() {
           <li>
             <Link href="/research">Research</Link>
           </li>
-          <li>
-            <Link href="/writing">Writing</Link>
-          </li>
+          {showWriting && (
+            <li>
+              <Link href="/writing">Writing</Link>
+            </li>
+          )}
           <li>
             <Link href="/about">About</Link>
           </li>

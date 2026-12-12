@@ -1,31 +1,59 @@
+import { CaseTabs } from "@/components/content/case-tabs";
+
 export const metadata = {
   slug: "document-intelligence",
   title: "ACORD Document Intelligence",
-  tagline: "OCR and document understanding with structured extraction and model evaluation.",
-  summary: "Applied-ML pipeline for OCR, document understanding, and structured information extraction, with explicit model evaluation. DRAFT: confirm datasets, metrics, and what may be disclosed before launch.",
-  role: "DRAFT: confirm role and contributions before launch.",
-  status: "ongoing",
-  stack: ["Python", "OCR", "Computer Vision", "DRAFT: confirm stack"],
-  featured: true,
+  tagline: "Offline extraction of confidential insurance forms into schema-validated JSON, with human review for uncertain fields.",
+  summary: "Client project at Join Venture AI: an offline, on-premise Streamlit app that reads ACORD 25 and 101 insurance forms with Tesseract OCR and rule-based field mapping, validates the result against a JSON schema, and sends low-confidence fields to a person. Delivered and used by the client. No client documents or accuracy figures are shown here because the forms are confidential.",
+  role: "Designed and built the extraction app as team lead and AI developer at Join Venture AI (Betopia Group), 2025–2026.",
+  status: "shipped",
+  stack: ["Python", "Streamlit", "Tesseract OCR", "JSON Schema"],
+  featured: false,
   published: false,
 };
 
+<div className="tabs-root">
+
+<CaseTabs tabs={[{ id: "problem", label: "Problem" }, { id: "architecture", label: "Architecture" }, { id: "decisions", label: "Decisions" }, { id: "limitations", label: "Limitations" }]} />
+
+<section id="problem" className="tab-panel tab-default">
+
 ## 01 / Problem
 
-DRAFT: define document types, users, and the extraction accuracy problem before launch.
+An insurance client needed data out of ACORD 25 (certificate of liability) and ACORD 101 forms. The forms are dense, full of checkboxes and small fields, and confidential, so they could not be sent to a cloud OCR or LLM service. The extraction had to run entirely on the client's own machines and produce structured data that downstream systems could trust.
+
+</section>
+
+<section id="architecture" className="tab-panel">
 
 ## 02 / Architecture
 
-DRAFT: pipeline diagram (ingest → OCR → understanding → structured extraction → evaluation) before launch.
+1. **Ingest:** the user uploads scanned or exported forms in a local Streamlit app.
+2. **OCR:** Tesseract reads the page text and positions offline.
+3. **Field mapping:** rules tied to the ACORD layouts map text and checkbox regions to named fields.
+4. **Validation:** the output is checked against a JSON schema (types, required fields, formats).
+5. **Review routing:** fields with low OCR confidence or failed validation are flagged for a person to confirm before export.
+
+</section>
+
+<section id="decisions" className="tab-panel">
 
 ## 03 / Engineering decisions
 
-DRAFT: OCR engine choice, extraction approach, and evaluation protocol before launch.
+- **Offline first.** Confidentiality ruled out hosted APIs, so every step runs on premise with open-source tools.
+- **Rules over learned layout models in production.** PaddleOCR, LayoutLMv3 and a GraphSAGE layout model were prototyped, but the delivered app uses Tesseract plus layout rules because it was predictable, easy to debug and ran on the client's hardware.
+- **Schema validation and human review instead of silent guesses.** A wrong value on an insurance certificate costs more than a field that waits for review.
 
-## 04 / Evidence
+</section>
 
-DRAFT: repository URL pending verification. Evaluation metrics and sample outputs to be linked here before launch.
+<section id="limitations" className="tab-panel">
 
-## 05 / Limitations and next steps
+## 04 / Limitations and next steps
 
-DRAFT: enumerate before launch. No unverified accuracy claims.
+- Accuracy on poor scans and dense checkbox areas was the main weakness; Tesseract with rules is sensitive to scan quality and layout drift.
+- No public evaluation numbers or sample outputs are shown, because the documents belong to the client.
+- The learned layout models stayed at prototype stage; a measured comparison on an anonymized test set would be the next step.
+
+</section>
+
+</div>

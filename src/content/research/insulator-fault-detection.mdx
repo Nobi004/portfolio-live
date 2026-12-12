@@ -5,7 +5,7 @@ export const metadata = {
   slug: "insulator-fault-detection",
   title: "An Interpretable Attention-Guided Hybrid Framework for Power Line Insulator Fault Detection",
   tagline: "IEEE ICEESI 2026 conference paper on interpretable fault detection for power line insulators.",
-  summary: "First-author IEEE conference paper proposing an interpretable attention-guided hybrid framework for detecting faults in power line insulators. Citation verified against the Crossref publisher record.",
+  summary: "First-author IEEE conference paper proposing an interpretable attention-guided hybrid framework for detecting faults in power line insulators.",
   status: "published",
   venue: "IEEE ICEESI 2026",
   year: "2026",
@@ -20,7 +20,7 @@ Insulator faults threaten transmission reliability, and black-box detectors are 
 
 ## Method
 
-The paper proposes an attention-guided hybrid framework for insulator fault detection. Method details, dataset, and evaluation below reflect only the publication record; an author-approved technical summary is pending.
+The framework uses a VGG16 backbone for feature extraction, adds a Dilation DenseNet block to widen the receptive field without losing resolution, and applies attention to focus the classifier on the insulator regions that drive each decision. The attention maps double as the interpretability layer: they show which parts of the image a fault call rests on. The paper reports 97.06% test accuracy.
 
 <Figure caption="Conceptual framework overview" note="Illustrative — method details per the IEEE publication record.">
   <InsulatorFramework />
@@ -32,4 +32,4 @@ Published in the proceedings of the 2026 International Conference on Electrical 
 
 ## Limitations
 
-This entry currently cites the publication record only. Datasets, metrics, and comparisons await author-approved detail; no accuracy claims are made here.
+The accuracy figure is the one reported in the paper on its own test split; it has not been re-run for this site. Performance on images from other transmission networks, cameras or weather conditions was not measured here.

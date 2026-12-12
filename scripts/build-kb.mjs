@@ -62,6 +62,22 @@ for (const [dir, routeBase] of Object.entries(SECTIONS)) {
   }
 }
 
+// Owner-approved profile facts (About page) so questions about background,
+// experience, skills and availability get answers instead of the fallback.
+const profile = JSON.parse(readFileSync(path.join(ROOT, "src", "content", "profile.json"), "utf8"));
+const aboutChunk = (heading, text) =>
+  chunks.push({ sourceRoute: "/about", sourceTitle: "About", heading, text: text.slice(0, 1200) });
+aboutChunk("Overview", `${profile.summary} ${profile.availability}`);
+for (const job of profile.experience) {
+  const head = [job.title, job.org].filter(Boolean).join(", ");
+  aboutChunk(
+    `Experience: ${head}`,
+    `${head} (${job.place}, ${job.dates}). ${job.points.map((p) => p.text).join(" ")}`,
+  );
+}
+aboutChunk("Education", profile.education);
+aboutChunk("Skills", profile.skills.map((s) => `${s.group}: ${s.items}.`).join(" "));
+
 mkdirSync(path.join(ROOT, "src", "lib", "assistant"), { recursive: true });
 writeFileSync(
   path.join(ROOT, "src", "lib", "assistant", "kb-data.ts"),

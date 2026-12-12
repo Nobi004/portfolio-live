@@ -13,6 +13,7 @@ const limiter = createRateLimiter({
 });
 
 const FALLBACK_SUGGESTIONS = [
+  { q: "What is his work experience?", route: "/about" },
   { q: "Explain the architecture of AURA.", route: "/projects/aura" },
   { q: "What has he published?", route: "/research/insulator-fault-detection" },
   { q: "Who are the authors of the IEEE paper?", route: "/research/insulator-fault-detection" },

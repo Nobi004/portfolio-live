@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ChatMessage, type Message, type Source } from "./chat-message";
 
 const SUGGESTIONS = [
+  "What is his work experience?",
   "Explain the architecture of AURA.",
   "What has he published?",
   "Who are the authors of the IEEE paper?",

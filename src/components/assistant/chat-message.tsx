@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { parseAnswer, splitParagraphs } from "@/lib/assistant/links";
 
 export interface Source {
   title: string;
@@ -23,7 +24,19 @@ export function ChatMessage({ message }: { message: Message }) {
   }
   return (
     <div className="ask-message-assistant">
-      <p>{message.text}</p>
+      {splitParagraphs(message.text).map((para, i) => (
+        <p key={i}>
+          {parseAnswer(para).map((seg, j) =>
+            seg.kind === "link" ? (
+              <Link key={j} href={seg.href}>
+                {seg.text}
+              </Link>
+            ) : (
+              <span key={j}>{seg.text}</span>
+            ),
+          )}
+        </p>
+      ))}
       {message.sources && message.sources.length > 0 && (
         <ul className="ask-sources" aria-label="Sources">
           {message.sources.map((s) => (

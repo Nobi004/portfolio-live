@@ -1,0 +1,48 @@
+{
+  "_source": "Owner-approved resume facts (master resume, confirmed by the owner 2026-12-13). Keep metrics out until a source is recorded in docs/CONTENT_REQUIREMENTS.md.",
+  "summary": "Md. Mahmudun Nobi is an AI engineer in Dhaka, Bangladesh. He builds LLM systems end to end (agents, retrieval-augmented generation, document AI and the backend and deployment around them) and has run client delivery from the first call to handoff.",
+  "availability": "Open to remote AI Engineer and Forward Deployed Engineer roles (UTC+6), and to onsite or hybrid roles in Dhaka.",
+  "experience": [
+    {
+      "title": "Independent AI Engineer, product builds",
+      "org": "",
+      "place": "Dhaka, remote",
+      "dates": "May 2026 – Present",
+      "points": [
+        { "text": "Built CareerOS, an AI job-search workspace (Next.js, FastAPI, Azure) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions.", "link": "/projects/careeros" },
+        { "text": "Built AURA, an event-driven agent runtime in Python (asyncio, Pydantic) with an event bus, state manager, governance gate, action executor and observability, designed for local LLMs.", "link": "/projects/aura" }
+      ]
+    },
+    {
+      "title": "Team Lead & AI Developer",
+      "org": "Join Venture AI (Betopia Group)",
+      "place": "Mohakhali, Dhaka",
+      "dates": "May 2025 – Apr 2026",
+      "points": [
+        { "text": "Ran client engagements for international clients sourced through the company's Upwork and Fiverr accounts: led discovery calls in English, scoped requirements, negotiated budgets, then delivered through handoff." },
+        { "text": "Led a 14-person team of backend, frontend, mobile, AI and QA engineers, business analysts and sales executives; owned system design, built the AI features in the team's client projects, ran design and code reviews, and supported deployments on AWS EC2 and Hostinger." },
+        { "text": "Built an offline, on-premise document extraction app (Python, Streamlit) for an insurance client's confidential ACORD forms, turning them into schema-validated JSON with Tesseract OCR and rule-based field mapping, and routing low-confidence fields to human review." },
+        { "text": "Built Voice Mind, a retrieval-augmented voice assistant (embeddings, FAISS retrieval, AWS EC2)." },
+        { "text": "Wrote the technical design reference and architecture blueprint for ALPVS, an agentic policy validation system, used to align engineering and business stakeholders." }
+      ]
+    },
+    {
+      "title": "Data Science Intern, healthcare",
+      "org": "",
+      "place": "Remote",
+      "dates": "Mar 2024 – Aug 2024",
+      "points": [
+        { "text": "Preprocessed clinical datasets, engineered features and built scikit-learn prediction models, with validation, error analysis and tuning." }
+      ]
+    }
+  ],
+  "education": "B.Sc. in Electrical and Electronic Engineering, Faridpur Engineering College, 2025.",
+  "skills": [
+    { "group": "LLM and agents", "items": "LangGraph, LangChain, tool calling, multi-step agent workflows, RAG, embeddings, FAISS, ChromaDB, prompt engineering, OpenAI, Claude and Gemini APIs, Ollama" },
+    { "group": "LLM reliability", "items": "JSON schema validation, confidence-based routing, human-in-the-loop review, prompt regression testing" },
+    { "group": "Document AI and ML", "items": "Tesseract OCR, rule-based field extraction, PyTorch, TensorFlow, scikit-learn, OpenCV" },
+    { "group": "Backend and data", "items": "Python, FastAPI, Django REST Framework, Pydantic, PostgreSQL, MongoDB, Next.js, TypeScript" },
+    { "group": "Cloud and ops", "items": "AWS EC2, Azure App Service, Docker, GitHub Actions, Linux" },
+    { "group": "Delivery", "items": "Requirements to technical scope, architecture documents, client communication in English, budget negotiation, design and code review" }
+  ]
+}

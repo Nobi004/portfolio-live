@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { PersonJsonLd } from "@/components/seo/person-jsonld";
 import { AskWidget } from "@/components/assistant/ask-widget";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { getAllPublishedArticleMeta } from "@/lib/writing";
 import { Analytics } from "@vercel/analytics/react";
 
 const geistSans = Geist({
@@ -34,7 +35,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: siteName, description: siteDescription },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const showWriting = (await getAllPublishedArticleMeta()).length > 0;
   return (
     <html lang="en" suppressHydrationWarning>
       <PersonJsonLd />
@@ -43,9 +45,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <ThemeProvider>
-          <SiteHeader />
+          <SiteHeader showWriting={showWriting} />
           <main id="main-content" className="site-shell">{children}</main>
-          <SiteFooter />
+          <SiteFooter showWriting={showWriting} />
           <Analytics />
         </ThemeProvider>
         <AskWidget />

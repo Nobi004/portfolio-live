@@ -16,7 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllPublishedResearchMeta(),
     getAllPublishedArticleMeta(),
   ]);
-  const statics = ["", "/projects", "/research", "/writing", "/about", "/contact"];
+  const statics = ["", "/projects", "/research", "/about", "/contact"];
+  if (articles.length > 0) statics.push("/writing");
   if (hasResume()) statics.push("/resume");
   const dynamics = [
     ...projects.map((p) => `/projects/${p.slug}`),

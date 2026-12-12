@@ -15,11 +15,12 @@ describe("generated KB", () => {
   it("contains only published entries", () => {
     expect(KB_CHUNKS.length).toBeGreaterThan(0);
     for (const c of KB_CHUNKS) {
-      expect(c.sourceRoute).toMatch(/^\/(projects|research|writing)\//);
+      expect(c.sourceRoute).toMatch(/^\/(about$|(projects|research|writing)\/)/);
       expect(c.sourceTitle.length).toBeGreaterThan(0);
       expect(c.text.length).toBeGreaterThan(0);
     }
     const routes = KB_CHUNKS.map((c) => c.sourceRoute);
+    expect(routes).toContain("/about");
     for (const slug of UNPUBLISHED_SLUGS) {
       expect(routes.some((r) => r.endsWith(`/${slug}`))).toBe(false);
     }

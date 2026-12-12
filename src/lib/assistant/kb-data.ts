@@ -78,7 +78,7 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/research/insulator-fault-detection",
     "sourceTitle": "An Interpretable Attention-Guided Hybrid Framework for Power Line Insulator Fault Detection",
     "heading": "Overview",
-    "text": "IEEE ICEESI 2026 conference paper on interpretable fault detection for power line insulators. First-author IEEE conference paper proposing an interpretable attention-guided hybrid framework for detecting faults in power line insulators. Citation verified against the Crossref publisher record."
+    "text": "IEEE ICEESI 2026 conference paper on interpretable fault detection for power line insulators. First-author IEEE conference paper proposing an interpretable attention-guided hybrid framework for detecting faults in power line insulators."
   },
   {
     "sourceRoute": "/research/insulator-fault-detection",
@@ -96,7 +96,7 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/research/insulator-fault-detection",
     "sourceTitle": "An Interpretable Attention-Guided Hybrid Framework for Power Line Insulator Fault Detection",
     "heading": "Method",
-    "text": "The paper proposes an attention-guided hybrid framework for insulator fault detection. Method details, dataset, and evaluation below reflect only the publication record; an author-approved technical summary is pending."
+    "text": "The framework uses a VGG16 backbone for feature extraction, adds a Dilation DenseNet block to widen the receptive field without losing resolution, and applies attention to focus the classifier on the insulator regions that drive each decision. The attention maps double as the interpretability layer: they show which parts of the image a fault call rests on. The paper reports 97.06% test accuracy."
   },
   {
     "sourceRoute": "/research/insulator-fault-detection",
@@ -108,13 +108,13 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/research/insulator-fault-detection",
     "sourceTitle": "An Interpretable Attention-Guided Hybrid Framework for Power Line Insulator Fault Detection",
     "heading": "Limitations",
-    "text": "This entry currently cites the publication record only. Datasets, metrics, and comparisons await author-approved detail; no accuracy claims are made here."
+    "text": "The accuracy figure is the one reported in the paper on its own test split; it has not been re-run for this site. Performance on images from other transmission networks, cameras or weather conditions was not measured here."
   },
   {
     "sourceRoute": "/research/wbfvd-colorization",
     "sourceTitle": "WBFVD: A UNet-Based Deep Learning Model for True-to-Color Image Colorization of White-Background Fruits & Vegetables Dataset",
     "heading": "Overview",
-    "text": "IEEE NCIM 2025 conference paper on U-Net true-to-color reconstruction. Co-authored IEEE conference paper presenting WBFVD, a U-Net-based deep learning model for true-to-color reconstruction of white-background fruits and vegetables imagery. Citation verified against the Crossref publisher record."
+    "text": "IEEE NCIM 2025 conference paper on U-Net true-to-color reconstruction. Co-authored IEEE conference paper presenting WBFVD, a U-Net-based deep learning model for true-to-color reconstruction of white-background fruits and vegetables imagery."
   },
   {
     "sourceRoute": "/research/wbfvd-colorization",
@@ -132,7 +132,7 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/research/wbfvd-colorization",
     "sourceTitle": "WBFVD: A UNet-Based Deep Learning Model for True-to-Color Image Colorization of White-Background Fruits & Vegetables Dataset",
     "heading": "Method",
-    "text": "The paper presents WBFVD, a U-Net-based deep learning model for the task. Architecture, dataset splits, and evaluation below reflect only the publication record; an author-approved technical summary is pending."
+    "text": "The paper curates and releases a dataset of 1,965 image pairs across 20 fruit and vegetable categories on white backgrounds, and trains a U-Net to restore true color from the grayscale input. The paper reports 26.7 dB PSNR and 0.825 SSIM."
   },
   {
     "sourceRoute": "/research/wbfvd-colorization",
@@ -144,6 +144,42 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/research/wbfvd-colorization",
     "sourceTitle": "WBFVD: A UNet-Based Deep Learning Model for True-to-Color Image Colorization of White-Background Fruits & Vegetables Dataset",
     "heading": "Limitations",
-    "text": "This entry currently cites the publication record only. Datasets, metrics, and comparisons await author-approved detail; no accuracy claims are made here."
+    "text": "The figures are those reported in the paper's abstract and have not been re-run for this site. The dataset covers white-background produce only, so results do not carry over to cluttered scenes."
+  },
+  {
+    "sourceRoute": "/about",
+    "sourceTitle": "About",
+    "heading": "Overview",
+    "text": "Md. Mahmudun Nobi is an AI engineer in Dhaka, Bangladesh. He builds LLM systems end to end (agents, retrieval-augmented generation, document AI and the backend and deployment around them) and has run client delivery from the first call to handoff. Open to remote AI Engineer and Forward Deployed Engineer roles (UTC+6), and to onsite or hybrid roles in Dhaka."
+  },
+  {
+    "sourceRoute": "/about",
+    "sourceTitle": "About",
+    "heading": "Experience: Independent AI Engineer, product builds",
+    "text": "Independent AI Engineer, product builds (Dhaka, remote, May 2026 – Present). Built CareerOS, an AI job-search workspace (Next.js, FastAPI, Azure) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions. Built AURA, an event-driven agent runtime in Python (asyncio, Pydantic) with an event bus, state manager, governance gate, action executor and observability, designed for local LLMs."
+  },
+  {
+    "sourceRoute": "/about",
+    "sourceTitle": "About",
+    "heading": "Experience: Team Lead & AI Developer, Join Venture AI (Betopia Group)",
+    "text": "Team Lead & AI Developer, Join Venture AI (Betopia Group) (Mohakhali, Dhaka, May 2025 – Apr 2026). Ran client engagements for international clients sourced through the company's Upwork and Fiverr accounts: led discovery calls in English, scoped requirements, negotiated budgets, then delivered through handoff. Led a 14-person team of backend, frontend, mobile, AI and QA engineers, business analysts and sales executives; owned system design, built the AI features in the team's client projects, ran design and code reviews, and supported deployments on AWS EC2 and Hostinger. Built an offline, on-premise document extraction app (Python, Streamlit) for an insurance client's confidential ACORD forms, turning them into schema-validated JSON with Tesseract OCR and rule-based field mapping, and routing low-confidence fields to human review. Built Voice Mind, a retrieval-augmented voice assistant (embeddings, FAISS retrieval, AWS EC2). Wrote the technical design reference and architecture blueprint for ALPVS, an agentic policy validation system, used to align engineering and business stakeholders."
+  },
+  {
+    "sourceRoute": "/about",
+    "sourceTitle": "About",
+    "heading": "Experience: Data Science Intern, healthcare",
+    "text": "Data Science Intern, healthcare (Remote, Mar 2024 – Aug 2024). Preprocessed clinical datasets, engineered features and built scikit-learn prediction models, with validation, error analysis and tuning."
+  },
+  {
+    "sourceRoute": "/about",
+    "sourceTitle": "About",
+    "heading": "Education",
+    "text": "B.Sc. in Electrical and Electronic Engineering, Faridpur Engineering College, 2025."
+  },
+  {
+    "sourceRoute": "/about",
+    "sourceTitle": "About",
+    "heading": "Skills",
+    "text": "LLM and agents: LangGraph, LangChain, tool calling, multi-step agent workflows, RAG, embeddings, FAISS, ChromaDB, prompt engineering, OpenAI, Claude and Gemini APIs, Ollama. LLM reliability: JSON schema validation, confidence-based routing, human-in-the-loop review, prompt regression testing. Document AI and ML: Tesseract OCR, rule-based field extraction, PyTorch, TensorFlow, scikit-learn, OpenCV. Backend and data: Python, FastAPI, Django REST Framework, Pydantic, PostgreSQL, MongoDB, Next.js, TypeScript. Cloud and ops: AWS EC2, Azure App Service, Docker, GitHub Actions, Linux. Delivery: Requirements to technical scope, architecture documents, client communication in English, budget negotiation, design and code review."
   }
 ];

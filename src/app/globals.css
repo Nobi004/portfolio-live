@@ -389,6 +389,17 @@ pre,
   margin-top: 0.5rem;
 }
 
+.prose-stock h1,
+.page-hero h1 {
+  font-size: clamp(1.875rem, 1.1rem + 3vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 .prose-stock h2,
 .prose-stock h3 {
   line-height: 1.3;
@@ -592,6 +603,21 @@ pre,
   margin-bottom: 2rem;
 }
 
+/* Keep long stack lists, links and code from pushing the page wider than the screen on phones. */
+.prose-stock {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.prose-stock p,
+.prose-stock li {
+  overflow-wrap: anywhere;
+}
+
+.case-links a {
+  white-space: normal;
+}
+
 .status-chip {
   display: inline-block;
   font-size: 0.8125rem;
@@ -693,8 +719,29 @@ pre,
   padding: 0.5rem 0.75rem;
   margin: 0;
 }
+.ask-message-assistant {
+  overflow-wrap: anywhere;
+}
 .ask-message-assistant p {
   margin: 0 0 0.5rem;
+}
+.ask-message-assistant a {
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .ask-widget {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: auto;
+  }
+  .ask-panel {
+    width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 5rem);
+  }
+  .ask-launcher {
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
 }
 .ask-sources {
   list-style: none;
@@ -783,6 +830,11 @@ pre,
 }
 
 .segmented-tabs {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 5;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
   display: flex;
   gap: 0.25rem;
   align-items: center;
@@ -1034,20 +1086,14 @@ pre,
   border-radius: 999px;
 }
 
+/* Case study sections: all sections stay visible; the segmented nav jumps to each one. */
 .tab-panel {
-  display: none;
-}
-
-.tab-panel:target {
   display: block;
+  scroll-margin-top: 5.5rem;
 }
 
-.tabs-root .tab-default {
-  display: block;
-}
-
-.tabs-root:has(> .tab-panel:target) .tab-default {
-  display: none;
+.tabs-root > .tab-panel + .tab-panel {
+  margin-top: 2.5rem;
 }
 
 /* Route transition + entrance stagger + theme crossfade */

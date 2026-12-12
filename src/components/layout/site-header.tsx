@@ -15,8 +15,11 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+// Writing stays out of the menu until at least one article is published,
+// so visitors never land on an empty archive.
+export function SiteHeader({ showWriting = false }: { showWriting?: boolean }) {
   const pathname = usePathname();
+  const nav = showWriting ? NAV : NAV.filter((item) => item.href !== "/writing");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -50,7 +53,7 @@ export function SiteHeader() {
             className="site-nav-list"
             onClick={() => setOpen(false)}
           >
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
