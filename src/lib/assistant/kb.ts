@@ -26,10 +26,48 @@ export function tokenize(s: string): string[] {
     .map(stem);
 }
 
+// Everyday words a visitor uses for career questions, mapped to the words the
+// About page uses, so "Where has he worked?" finds the experience chunks.
+const QUERY_SYNONYMS: Record<string, string[]> = {
+  work: ["experience"],
+  worked: ["experience"],
+  job: ["experience"],
+  employment: ["experience"],
+  employer: ["experience"],
+  career: ["experience"],
+  role: ["experience"],
+  company: ["experience"],
+  background: ["experience", "education"],
+  degree: ["education"],
+  study: ["education"],
+  studied: ["education"],
+  university: ["education"],
+  college: ["education"],
+  stack: ["skill"],
+  tool: ["skill"],
+  technology: ["skill"],
+  hire: ["available"],
+  hiring: ["available"],
+  available: ["open"],
+  availability: ["open", "available"],
+};
+
+export function expandQuery(tokens: string[]): string[] {
+  const out = new Set(tokens);
+  for (const t of tokens) for (const s of QUERY_SYNONYMS[t] ?? []) out.add(s);
+  return [...out];
+}
+
+// A match in a chunk's title or heading says more about what the chunk is
+// about than a passing word in its body, so it counts double.
 export function scoreChunk(queryTokens: string[], chunk: KbChunk): number {
-  const hay = new Set(tokenize(`${chunk.sourceTitle} ${chunk.heading} ${chunk.text}`));
+  const head = new Set(tokenize(`${chunk.sourceTitle} ${chunk.heading}`));
+  const body = new Set(tokenize(chunk.text));
   let score = 0;
-  for (const t of queryTokens) if (hay.has(t)) score += 1;
+  for (const t of queryTokens) {
+    if (head.has(t)) score += 2;
+    else if (body.has(t)) score += 1;
+  }
   return score;
 }
 
@@ -39,7 +77,7 @@ export interface Retrieval {
 }
 
 export function retrieve(query: string, all: KbChunk[], maxChunks: number): Retrieval {
-  const tokens = tokenize(query);
+  const tokens = expandQuery(tokenize(query));
   const ranked = all
     .map((chunk) => ({ chunk, score: scoreChunk(tokens, chunk) }))
     .filter((r) => r.score > 0)
