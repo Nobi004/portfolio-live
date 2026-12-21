@@ -11,9 +11,9 @@ export function AuraArchitecture({ className }: { className?: string }) {
     >
       <title id="aura-arch-title">AURA logical architecture</title>
       <desc id="aura-arch-desc">
-        Simplified logical view of the v0.1.0 Runtime Core: a context strip shows all five layers
+        Simplified logical view of the Runtime Kernel (v0.2.1): a context strip shows all five layers
         with layer 2 highlighted; the interface reaches the AURARuntime kernel, capability use
-        passes the GovernanceGate allow/deny check, the CapabilityExecutor runs the
+        passes the GovernanceGate policy check, the CapabilityExecutor runs the
         validate-governance-execute lifecycle, and the EventBus carries events back. See the
         repository docs for the full five-layer architecture.
       </desc>

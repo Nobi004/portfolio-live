@@ -4,39 +4,39 @@ import type { KbChunk } from "./kb";
 export const KB_CHUNKS: KbChunk[] = [
   {
     "sourceRoute": "/projects/aura",
-    "sourceTitle": "AURA — Adaptive AI Operating System",
+    "sourceTitle": "AURA — Adaptive Unified Reasoning Agent",
     "heading": "Overview",
-    "text": "Open-source, offline-first agent runtime with a governed, event-driven execution core. AURA (Adaptive Unified Reasoning Agent) is an open-source agent platform whose implemented v0.1.0 Runtime Core coordinates capabilities through an event-driven kernel with policy gating: async EventBus, CapabilityRegistry, StateManager, GovernanceGate allow/deny engine, and a validate-governance-execute lifecycle. 154 tests passing; benchmarks as reported in the repository. Lead contributor to the v0.1.0 Runtime Core (70 commits as Mahmudun-Nobi, per public contribution history), working from architecture specs through implementation, tests, and release review artifacts."
+    "text": "Open-source, offline-first agent runtime with a governed, event-driven execution core. AURA (Adaptive Unified Reasoning Agent) is an open-source agent platform whose Runtime Kernel is built and released at v0.2.1: an event-driven core where every action passes governance (policy rules, risk scoring, audit trail), plus a DAG task scheduler, session, context and resource managers. 309 tests passing. Built the Runtime Kernel from v0.1.0 to v0.2.1 (all 74 commits in the repository history), working from architecture specs through implementation, tests, release audits and review artifacts."
   },
   {
     "sourceRoute": "/projects/aura",
-    "sourceTitle": "AURA — Adaptive AI Operating System",
+    "sourceTitle": "AURA — Adaptive Unified Reasoning Agent",
     "heading": "01 / Problem",
     "text": "How can an AI system coordinate tools and applications while maintaining execution control and observability? AURA answers with a runtime kernel: every capability use flows through validation, an explicit governance decision, and execution — with events, state, and evidence recorded along the way."
   },
   {
     "sourceRoute": "/projects/aura",
-    "sourceTitle": "AURA — Adaptive AI Operating System",
+    "sourceTitle": "AURA — Adaptive Unified Reasoning Agent",
     "heading": "02 / Architecture",
-    "text": "Simplified logical view of the v0.1.0 Runtime Core. The platform is designed in five layers (interaction, runtime kernel, cognitive services, execution, storage); the implemented core is layer 2:\n- **AURARuntime** — central kernel coordinating all subsystems.\n- **EventBus** — async publish/subscribe event distribution with error isolation.\n- **CapabilityRegistry** — dynamic capability registration, resolution, and lookup.\n- **StateManager** — event-driven lifecycle tracking with validated state transitions.\n- **GovernanceGate** — allow/deny policy engine for capability access control.\n- **CapabilityExecutor** — orchestrates the validate → governance → execute lifecycle.\n- **Providers** — v0.1.0 ships three capability providers: `core.echo`, `core.system_info`, `core.sleep`."
+    "text": "Simplified logical view of the Runtime Kernel. The platform is designed in five layers (interaction, runtime kernel, cognitive services, execution, storage); the implemented kernel is layer 2. The v0.1.0 Runtime Core:\n- **AURARuntime** — central kernel coordinating all subsystems.\n- **EventBus** — async publish/subscribe event distribution with error isolation.\n- **CapabilityRegistry** — dynamic capability registration, resolution, and lookup.\n- **StateManager** — event-driven lifecycle tracking with validated state transitions.\n- **GovernanceGate** — allow/deny policy engine for capability access control.\n- **CapabilityExecutor** — orchestrates the validate → governance → execute lifecycle.\n- **Providers** — three demonstration capability providers: `core.echo`, `core.system_info`, `core.sleep`.\nv0.2.0 added the rest of the Runtime Kernel on top of that core:\n- **SessionManager** — session lifecycle, concurrent-session isolation, timeout policy, and recovery.\n- **ContextEngine** — context construction, priority ranking, a Context Graph, compression, and expiry.\n- **AgentScheduler** — DAG-based task execution with explicit dependencies, bounded parallelism, retries, and cancellatio"
   },
   {
     "sourceRoute": "/projects/aura",
-    "sourceTitle": "AURA — Adaptive AI Operating System",
+    "sourceTitle": "AURA — Adaptive Unified Reasoning Agent",
     "heading": "03 / Engineering decisions",
-    "text": "- **Governance between validation and execution.** The executor lifecycle runs validate → governance → execute, so an unapproved capability never reaches execution. The trade-off is a policy checkpoint on every action; the registry keeps policies central so the cost stays in one place.\n- **Event-driven decoupling with error isolation.** Subsystems communicate through the async event bus instead of direct calls, and bus errors are isolated so one failing subscriber does not take down the kernel. The trade-off is harder tracing than direct calls, addressed by event reconstruction (verified in experiment E-002).\n- **Validated state transitions.** The state manager accepts only legal lifecycle transitions, making illegal execution states unrepresentable rather than merely unlikely.\n- **Offline-first platform.** The runtime targets local execution across devices, avoiding a hard dependency on hosted inference for the core loop.\n- **Strict static checks.** ruff-clean and mypy-clean (0 errors across 30 source files) gates keep the kernel refactorable as cognitive layers land."
+    "text": "- **Governance between validation and execution.** The executor lifecycle runs validate → governance → execute, so an unapproved capability never reaches execution. The trade-off is a policy checkpoint on every action; the registry keeps policies central so the cost stays in one place.\n- **Event-driven decoupling with error isolation.** Subsystems communicate through the async event bus instead of direct calls, and bus errors are isolated so one failing subscriber does not take down the kernel. The trade-off is harder tracing than direct calls, addressed by event reconstruction (verified in experiment E-002).\n- **Validated state transitions.** The state manager accepts only legal lifecycle transitions, making illegal execution states unrepresentable rather than merely unlikely.\n- **Offline-first platform.** The runtime targets local execution across devices, avoiding a hard dependency on hosted inference for the core loop.\n- **Strict static checks.** ruff-clean and mypy-clean (0 errors across 44 source files) gates keep the kernel refactorable as cognitive layers land.\n- **Audit before release.** Each release gets a written integrity audit and evidence checklist; v0.2.1 exists beca"
   },
   {
     "sourceRoute": "/projects/aura",
-    "sourceTitle": "AURA — Adaptive AI Operating System",
+    "sourceTitle": "AURA — Adaptive Unified Reasoning Agent",
     "heading": "04 / Evidence",
-    "text": "Repository: [Adaptive-Intelligence-Research-Lab/AURA](https://github.com/Adaptive-Intelligence-Research-Lab/AURA) (public source under AIR Lab Research License). As reported in the repository at v0.1.0:\n- **154 tests passing** — unit, integration, and end-to-end suites (`pytest tests/`).\n- **ruff** — all checks passed. **mypy** — 0 errors across 30 source files.\n- **3 experiments SUPPORTED** — capability independence, event reconstruction, failure isolation, with artifacts under `research/experiments/`.\n- **Benchmarks** — 265k events/sec, 4.4μs p50 latency, 0.02ms action execution, per the repository benchmark suite. Methodology and hardware were not independently reviewed; treat these as project-reported figures."
+    "text": "Repository: [Adaptive-Intelligence-Research-Lab/AURA](https://github.com/Adaptive-Intelligence-Research-Lab/AURA) (public source under AIR Lab Research License). As reported in the repository at v0.2.1:\n- **309 tests passing** — 282 unit, 17 integration, and 10 end-to-end tests (`pytest tests/`), up from 154 at v0.1.0. No test was removed or skipped to reach v0.2.1.\n- **ruff** — all checks passed. **mypy** — 0 errors across 44 source files.\n- **3 experiments SUPPORTED** — capability independence, event reconstruction, failure isolation, with artifacts under `research/experiments/`.\n- **Benchmarks** — all 16 architecture-spec performance budgets met on the v0.2.1 tree; the v0.1 event bus re-measured at 255k–258k events/sec and 4.5μs p50 latency, per the repository benchmark suite. Methodology and hardware were not independently reviewed; treat these as project-reported figures.\n- **Release audits** — integrity audit, release-candidate review, evidence checklist and release freeze report under `docs/audits/`."
   },
   {
     "sourceRoute": "/projects/aura",
-    "sourceTitle": "AURA — Adaptive AI Operating System",
+    "sourceTitle": "AURA — Adaptive Unified Reasoning Agent",
     "heading": "05 / Limitations and next steps",
-    "text": "- Only the runtime kernel (layer 2 of 5) is implemented; interaction, cognitive services, execution agents, and storage layers are future work per the project roadmap.\n- Observability is stubbed (`logger`, `metrics`, `tracing` wrappers), not a full pipeline.\n- The three shipped providers are demonstration capabilities, not production tool integrations.\n- Benchmark figures are project-reported; independent reproduction is pending.\nNext steps follow the layered design: cognitive services (reasoning, memory, planning), real capability providers, and completed observability."
+    "text": "- Only the runtime kernel (layer 2 of 5) is implemented; interaction, cognitive services, execution agents, and storage layers are future work per the project roadmap.\n- Observability is stubbed (`logger`, `metrics`, `tracing` wrappers), not a full pipeline.\n- The three shipped providers are demonstration capabilities, not production tool integrations, and the runtime is not yet connected to any language model.\n- Benchmark figures are project-reported; independent reproduction is pending.\nNext steps follow the layered design: cognitive services (reasoning, memory, planning), real capability providers, and completed observability."
   },
   {
     "sourceRoute": "/projects/careeros",
@@ -156,7 +156,7 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/about",
     "sourceTitle": "About",
     "heading": "Experience: Independent AI Engineer, product builds",
-    "text": "Independent AI Engineer, product builds (Dhaka, remote, May 2026 – Present). Built CareerOS, an AI job-search workspace (Next.js, FastAPI, Azure) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions. Built AURA, an event-driven agent runtime in Python (asyncio, Pydantic) with an event bus, state manager, governance gate, action executor and observability, designed for local LLMs."
+    "text": "Independent AI Engineer, product builds (Dhaka, remote, May 2026 – Present). Built CareerOS, an AI job-search workspace (Next.js, FastAPI, Azure) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions. Built AURA v0.2.1, an open-source agent runtime in Python (asyncio, Pydantic) where every action passes a governance gate with policy rules, risk scoring and an audit trail, with a DAG task scheduler, session and context managers, and 309 tests."
   },
   {
     "sourceRoute": "/about",

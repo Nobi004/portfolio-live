@@ -3,8 +3,8 @@
 import { useState } from "react";
 
 const LAYERS = [
-  { n: 1, name: "Interaction", detail: "Voice, text, vision, and API surfaces. Planned — not part of the v0.1.0 Runtime Core.", implemented: false },
-  { n: 2, name: "Runtime Kernel", detail: "Implemented in v0.1.0: AURARuntime, async EventBus, CapabilityRegistry, StateManager, GovernanceGate, CapabilityExecutor. See the case study below.", implemented: true },
+  { n: 1, name: "Interaction", detail: "Voice, text, vision, and API surfaces. Planned — not part of the Runtime Kernel.", implemented: false },
+  { n: 2, name: "Runtime Kernel", detail: "Implemented and released (v0.2.1): AURARuntime, async EventBus, CapabilityRegistry, StateManager, governance with policy rules, risk scoring and audit trail, CapabilityExecutor, SessionManager, ContextEngine, AgentScheduler, ResourceManager. See the case study below.", implemented: true },
   { n: 3, name: "Cognitive Services", detail: "Reasoning, memory, planning, learning, reflection. Planned.", implemented: false },
   { n: 4, name: "Execution Layer", detail: "Desktop, Android, browser, and terminal agents. Planned.", implemented: false },
   { n: 5, name: "Storage Layer", detail: "Memory store, cache, knowledge graph, vector store. Planned.", implemented: false },
