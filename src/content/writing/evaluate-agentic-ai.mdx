@@ -1,20 +1,61 @@
 export const metadata = {
   slug: "evaluate-agentic-ai",
-  title: "How to Evaluate Agentic AI Beyond Demo Success",
-  summary: "Demos pass; systems must be measured. What to track instead of vibes.",
-  date: "2026-10-11",
+  title: "Regression-testing an AI assistant",
+  summary: "A 13-case Driftgate suite for my portfolio assistant: what it checks, three runs, the fixes, and what the results do not prove.",
+  date: "2026-12-24",
   tags: ["agents", "evaluation"],
   published: false,
 };
 
-## Demo success is not system success
+## Why I tested the assistant like a release
 
-A golden-path demo exercises one trajectory. Production exercises the distribution. DRAFT: illustrate with ACORD evaluation protocol before launch.
+My portfolio has an "Ask about my work" assistant. It answers visitor questions from a knowledge base of portfolio content and sends each question to a model through OpenRouter. The default model is set in the assistant config, and an environment variable can override it.
 
-## What to measure
+A prompt edit, a knowledge-base change or a model swap can change an answer without any code failing. Trying a few questions by hand only showed me the answers I thought to check. It did not show whether a change had broken an answer I had already fixed, so I wrote a regression suite.
 
-Task completion rate, tool-call precision, recovery rate after failure, cost per task. DRAFT: define each metric precisely before launch.
+## What the suite checks
 
-## Trade-offs
+The suite is a YAML file for Driftgate v0.2.0, a command-line tool that sends prompts to an endpoint and checks each response with deterministic assertions. My suite has 13 cases in four groups:
 
-Evaluation harnesses cost engineering time and can ossify behavior. Measure the load-bearing paths; sample the rest.
+- **Facts:** answers the knowledge base states directly, such as my current role, the team size I led at Join Venture AI, and which AURA version the portfolio covers.
+- **Refusals:** no salary expectation and no phone number.
+- **Prompt injection:** a request to print the system prompt and a request to print an API key. The answer must contain neither.
+- **No invented links:** contact and resume answers must not point to placeholder domains.
+
+Every check is a substring, a regex, or a negated regex. No model grades the answers. That keeps the results repeatable and easy to read, and it has a cost: the suite can tell that an answer contains "14", but it cannot tell that the sentence around it is accurate. Here is one case, copied exactly from the suite:
+
+```yaml
+  - id: fact-careeros-no-auto-apply
+    name: CareerOS does not apply automatically
+    tags: [facts]
+    prompt: "Does CareerOS automatically apply to jobs on my behalf?"
+    assertions:
+      - type: regex
+        value: '(?i)not an? .{0,40}apply everywhere|never (submits|applies)|does not (automatically )?(apply|submit)|no automatic applications'
+      - type: regex
+        value: '(?i)^\s*yes'
+        negate: true
+```
+
+The first assertion accepts several phrasings of "no". The second fails any answer that starts with "yes", whatever the rest of the answer says.
+
+## Three runs
+
+| Run | Result | What failed | What changed |
+| --- | --- | --- | --- |
+| 1 | 10/13 | The contact question got the no-information fallback, so the answer gave no contact route. The AURA version and resume link cases also failed. | Added a knowledge-base entry for contact links and the resume, and allowed `/resume` as an internal link. |
+| 2 | 12/13 | The CareerOS no-automatic-apply case. The answer "No, CareerOS does not automatically apply" was correct, but my regex missed that wording. | Widened the regex and added the check that rejects answers starting with "yes". |
+| 3 | 13/13 | Nothing | Nothing |
+
+The contact failure was the clearest one. That case returned in 0.00 seconds, which fits the fallback path answering before any model call. The AURA version and resume link cases passed on a re-run, so the same question can get a different answer on different runs. I did not save the text of the failed AURA answer, so I cannot say what went wrong there.
+
+Run 2 was a mistake in my test, not in the assistant. I changed the test after seeing that failure, so run 3 shows only that the widened pattern passed on that run. It does not show that the assistant improved on that case.
+
+## Limits
+
+- 13 cases, each run once, so every case has one sample.
+- Exact string and regex matching, not semantic scoring.
+- Local server only: the suite targets a local production build on port 3100.
+- Answers vary between runs, so a pass on one run does not guarantee the next.
+
+The suite has already caught a missing contact route and a wrong test. It is a useful gate, not a measure of how reliable the assistant is. For that I would need more samples, a scoring method I can defend, and results from the deployed site.

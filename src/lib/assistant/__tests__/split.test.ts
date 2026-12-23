@@ -15,7 +15,7 @@ describe("generated KB", () => {
   it("contains only published entries", () => {
     expect(KB_CHUNKS.length).toBeGreaterThan(0);
     for (const c of KB_CHUNKS) {
-      expect(c.sourceRoute).toMatch(/^\/(about$|(projects|research|writing)\/)/);
+      expect(c.sourceRoute).toMatch(/^\/(about$|contact$|resume$|(projects|research|writing)\/)/);
       expect(c.sourceTitle.length).toBeGreaterThan(0);
       expect(c.text.length).toBeGreaterThan(0);
     }
