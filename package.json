@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check-content": "node scripts/check-content.mjs",
+    "build-resume": "node scripts/build-resume.mjs",
     "proof": "node scripts/proof.mjs",
     "prebuild": "node scripts/build-kb.mjs"
   },
