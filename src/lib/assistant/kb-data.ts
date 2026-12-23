@@ -6,7 +6,7 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/projects/aura",
     "sourceTitle": "AURA — Adaptive Unified Reasoning Agent",
     "heading": "Overview",
-    "text": "Open-source, offline-first agent runtime with a governed, event-driven execution core. AURA (Adaptive Unified Reasoning Agent) is an open-source agent platform whose Runtime Kernel is built and released at v0.2.1: an event-driven core where every action passes governance (policy rules, risk scoring, audit trail), plus a DAG task scheduler, session, context and resource managers. 309 tests passing. Built the Runtime Kernel from v0.1.0 to v0.2.1 (all 74 commits in the repository history), working from architecture specs through implementation, tests, release audits and review artifacts."
+    "text": "Open-source, offline-first agent runtime with a governed, event-driven execution core. AURA is an open-source agent runtime that routes every capability request through validation, a governance decision, and execution, with events and audit records along the way. Its v0.2.1 kernel adds session, context, scheduling and resource management, plus 309 passing tests. Lead contributor on the Runtime Kernel from v0.1.0 to v0.2.1, working from architecture specs through implementation, tests and release audits."
   },
   {
     "sourceRoute": "/projects/aura",
@@ -42,37 +42,73 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/projects/careeros",
     "sourceTitle": "CareerOS — Personalized Job Discovery Platform",
     "heading": "Overview",
-    "text": "Full-stack job discovery, resume feedback, and application tracking, with a free public demo. Shipped consumer platform for personalized job discovery: multi-source search with 10-factor ranking and dedup, resume upload with local-rules ATS feedback, interview prep, Telegram digests, and application tracking. Live free deployment verified October 2026 (51 Python + 15 frontend tests, lint, types, production build, browser checks). Paid AI and automatic applications intentionally disabled. Sole contributor across two accounts (Mahmudun-Nobi 378 commits, Nobi004 4 commits, per public contribution history): backend, frontend, search pipeline, Telegram integration, Docker deployment, and release verification."
+    "text": "Full-stack job discovery, resume feedback, and application tracking, with a free public demo. CareerOS helps job seekers find roles in one workspace: search several job sources, see fit scores, get rule-based resume keyword feedback, and track applications. It never applies to jobs for you. Designed and built the backend, frontend, search pipeline, Telegram integration and Docker deployment."
   },
   {
     "sourceRoute": "/projects/careeros",
     "sourceTitle": "CareerOS — Personalized Job Discovery Platform",
     "heading": "01 / Problem",
-    "text": "Job seekers juggle disconnected tools: job boards, resume editors, spreadsheets for tracking, and interview notes. CareerOS brings discovery, resume feedback, preparation, and tracking into one personal workspace — explicitly not an \"apply everywhere\" bot: tracking an application never submits it; users apply through the original listing."
+    "text": "Job seekers juggle disconnected tools: job boards, resume editors, spreadsheets for tracking, and interview notes. CareerOS brings discovery, resume checks, tracking and outreach into one workspace. It is explicitly not an \"apply everywhere\" bot: tracking an application never submits it."
   },
   {
     "sourceRoute": "/projects/careeros",
     "sourceTitle": "CareerOS — Personalized Job Discovery Platform",
     "heading": "02 / Architecture",
-    "text": "Profile and preferences compile into a search strategy (synonym expansion, keyword optimization), sources are queried concurrently with retry and rate limiting, results are normalized into one schema, deduplicated (exact hash plus fuzzy similarity), filtered against job memory (seen, saved, ignored, applied), scored, ranked, and delivered to the dashboard and Telegram digest:\n- **Backend** — FastAPI + SQLAlchemy 2.x + Pydantic v2; 20 route modules (auth, profile, search, applications, Telegram, dashboard, billing, ATS, outreach); 14 model files covering 30+ tables; JWT auth with PBKDF2 hashing.\n- **Search pipeline** — strategy builder, multi-source aggregator (Remotive, RemoteOK, Wellfound, YC, StartupJobs, plus Bangladesh sources), 10-factor weighted scorer (role fit 30%, skill fit 25%, experience 15%, remainder across location, stack, company, salary), ranker blending match score, freshness, novelty, and preference.\n- **Scheduler and alerts** — APScheduler for periodic runs with duplicate protection; Telegram digests with save/ignore/prepare actions.\n- **Frontend** — Next.js 14 dashboard (13 pages): profile, search settings, saved jobs, job detail, application workspace.\n- **Depl"
+    "text": "The search pipeline queries the sources a user enables, normalizes and deduplicates listings, scores them against the profile, and shows them in the dashboard or a Telegram digest.\n- **Frontend:** Next.js 14 on Vercel; `/api` requests are rewritten to the backend.\n- **Backend:** FastAPI, SQLAlchemy 2 and Pydantic v2, running with Docker Compose on a VPS behind a reverse proxy.\n- **Workers:** a scheduler for daily or every-two-days searches and a Telegram bot.\n- **Data:** PostgreSQL 16 in production, Redis for rate limiting and cache, Alembic migrations.\n- **Sources:** RemoteOK, Remotive, YC Work at a Startup, Wellfound, StartupJobs, LinkedIn (Bangladesh), Facebook Groups and BDTechJobs."
   },
   {
     "sourceRoute": "/projects/careeros",
     "sourceTitle": "CareerOS — Personalized Job Discovery Platform",
     "heading": "03 / Engineering decisions",
-    "text": "- **Local rules instead of paid AI in the free tier.** Resume ATS feedback and skill-gap analysis run on local heuristics, keeping the free deployment cost-free and deterministic. The trade-off is shallower feedback than LLM generation; paid generation exists in the codebase but stays disabled live.\n- **Explicit non-goals.** No automatic application submission, no continuous background workers in free mode, no email/password registration (Google sign-in only). Each exclusion is documented on the live site.\n- **History-aware search.** Job memory filters already-seen roles before ranking, so repeat searches surface only new opportunities; fuzzy dedup (0.65 threshold) merges cross-source duplicates.\n- **Security hardening as releases, not afterthoughts.** Past releases closed IDOR and data-leakage gaps, separated staff login from customer auth, removed secrets into environment configuration (gitleaks + baseline tracked), and deployed through Azure OIDC without stored credentials."
+    "text": "- **Explainable fit scores.** Ten weighted factors (role 20%, skill 20%, experience 15%, seniority 10%, location 8%, compensation 7%, and four at 5%) are shown as a breakdown, not a single opaque number.\n- **Local rules instead of paid AI in the free tier.** The resume keyword check is rule-based, which keeps the free app cost-free and repeatable. The trade-off is shallower feedback than a model would give.\n- **Explicit non-goals.** No automatic applications, no email sign-up, no paid plans in the deployed app.\n- **Releases that can roll back.** After CI passes on `main`, the backend deploy checks `/health` and returns to the previous commit if it fails."
   },
   {
     "sourceRoute": "/projects/careeros",
     "sourceTitle": "CareerOS — Personalized Job Discovery Platform",
     "heading": "04 / Evidence",
-    "text": "- **Live demo**: [careeros-seven-eta.vercel.app](https://careeros-seven-eta.vercel.app) (public landing and Google sign-in workspace).\n- **Verified release, October 11, 2026**: application commit `ed23e1d` passed build and deployment; both live release markers matched; API health passed. Validation: 51 Python + 15 frontend regression cases, lint, type checks, production build, and browser checks over customer workflows including a fictional resume upload and Telegram delivery.\n- **Source repository**: [Nobi004/Job_apply_agent](https://github.com/Nobi004/Job_apply_agent) (public, MIT). Contribution history: 378 commits (Mahmudun-Nobi) + 4 (Nobi004).\n- **Delivery history**: 19 Azure deployments; conventional-commit history with security, testing, and deployment gates."
+    "text": "- **Live app:** [careeros-seven-eta.vercel.app](https://careeros-seven-eta.vercel.app). The sign-in page offers a shared demo account with sample data, so no password is needed.\n- **Source:** [Nobi004/Job_apply_agent](https://github.com/Nobi004/Job_apply_agent) (public, MIT).\n- **Context:** built for the TechArenaX Vibe Coding Challenge, Season 01, as team Q-Bit Coders.\n- **Tests:** the repository README reports 1376 passed, 13 failed and 2 skipped on its last full run on Windows; it attributes all 13 failures to SQLite file locks. A Linux CI workflow covers the deployed paths."
   },
   {
     "sourceRoute": "/projects/careeros",
     "sourceTitle": "CareerOS — Personalized Job Discovery Platform",
     "heading": "05 / Limitations and next steps",
-    "text": "- The earlier Azure F1 free tier ran on tight quotas: SQLite instead of PostgreSQL, local file storage instead of Blob storage, cached Remotive feed with 24-hour listing delay and refreshes at most every six hours.\n- Disabled live: paid AI generation, billing/subscriptions, continuous scheduling, email delivery, password recovery.\n- Authenticated staff browser testing was still pending at the last verified release; checks do not establish exhaustive coverage.\n- No independent performance or security audit beyond the project's own gates.\nNext steps per the codebase's own split: enabling the already-implemented billing, scheduler, and paid-AI modules beyond the free tier, and completing staff-side verification."
+    "text": "- Search Now fit values are keyword estimates, not the full matching model.\n- Listings from the Remotive feed are delayed by about 24 hours, and the feed refreshes at most every six hours.\n- AI resume and cover-letter generation are not available to free-tier users.\n- The backend runs as one instance on a single VPS and is not built for high traffic.\n- Removing SQLite, the source of the Windows-only test failures, is planned."
+  },
+  {
+    "sourceRoute": "/projects/driftgate",
+    "sourceTitle": "Driftgate — LLM Regression Testing CLI",
+    "heading": "Overview",
+    "text": "Deterministic regression tests for LLM outputs, run from YAML suites before every release. Driftgate is a free, open-source Go CLI that checks expected LLM outputs before a release. It runs YAML suites against a model provider or your own HTTP endpoint, then checks each response with deterministic assertions: contains, equals, regex, is_json, json_schema and one_of. Baselines and a composite GitHub Action let teams compare candidate runs and fail a pull request on regressions. Designed and built the Go CLI, its YAML assertion engine and the composite GitHub Action."
+  },
+  {
+    "sourceRoute": "/projects/driftgate",
+    "sourceTitle": "Driftgate — LLM Regression Testing CLI",
+    "heading": "01 / Problem",
+    "text": "A prompt edit or a model swap can change what an AI feature returns without any code failing. Driftgate treats expected outputs as release tests: a team writes the prompt and the checks in a YAML suite, runs it locally or in CI, and gets a clear pass or fail with reports that can be stored with the release."
+  },
+  {
+    "sourceRoute": "/projects/driftgate",
+    "sourceTitle": "Driftgate — LLM Regression Testing CLI",
+    "heading": "02 / Architecture",
+    "text": "Driftgate is a single Go binary with these commands: `init`, `validate`, `run`, `demo`, `baseline accept`, `compare` and `version`. A run follows this pipeline:\n1. **Validate the suite.** `driftgate validate` checks the YAML locally, with no API keys or network requests. Unknown fields are rejected in every block.\n2. **Send the prompts.** Each selected test goes to the configured provider (`groq`, `anthropic`, `ollama`, `openai-compatible`, or a generic `http` application endpoint), with timeouts, a concurrency limit, a request ceiling and bounded retries.\n3. **Run the assertions.** Each response is checked by deterministic assertions, and each case is recorded as passed, failed, or errored.\n4. **Write the reports.** `--output` writes a versioned JSON artifact; `--markdown` and `--junit` write human and CI reports.\n5. **Compare with a baseline.** `driftgate compare` or `run --compare` checks the candidate against an accepted baseline. The exit code is the gate: 0 passed, 1 assertion or regression failure, 2 configuration error, 3 provider or runtime error."
+  },
+  {
+    "sourceRoute": "/projects/driftgate",
+    "sourceTitle": "Driftgate — LLM Regression Testing CLI",
+    "heading": "03 / Engineering decisions",
+    "text": "- **Deterministic checks only.** Every assertion is a rule a reviewer can read: a substring, an exact match, a regex, a JSON parse, a JSON Schema, or a value from a fixed list. The trade-off is that semantic quality, such as whether an answer is accurate, is out of scope.\n- **Baselines are promoted explicitly.** `baseline accept` turns a passing live run into a baseline, and the GitHub Action never accepts a candidate as the baseline, so a regression cannot quietly become the new reference.\n- **A suite file cannot read secrets or redirect credentials.** A suite may read only a `DRIFTGATE_` variable into a request header, provider keys are sent only over HTTPS to the provider's own host, and prompt and schema files must sit inside the suite directory. The README recommends never using `pull_request_target` with the action.\n- **Versioned artifacts.** JSON run and comparison artifacts carry schema and hash versions, so a change to the prompt, assertion, target or suite is visible in the comparison rather than silent."
+  },
+  {
+    "sourceRoute": "/projects/driftgate",
+    "sourceTitle": "Driftgate — LLM Regression Testing CLI",
+    "heading": "04 / Evidence",
+    "text": "- **Repository**: [Nobi004/driftgate](https://github.com/Nobi004/driftgate), MIT license.\n- **Stable release**: v0.2.0, published on December 19, 2026, with native execution verified on Linux amd64 and arm64, macOS amd64 and arm64, and Windows amd64 (per the release notes).\n- **Later versions**: v0.3.0-rc.1 is a published prerelease. Later versions are release candidates and are not stable releases.\n- **Offline demo**: `driftgate demo` runs a recorded, no-key demonstration that intentionally shows one candidate regression, using the same assertion, report and comparison code.\n- **Schemas**: run, baseline and comparison JSON schemas are checked in under `docs/schemas/`.\n- **Release evidence**: per-version evidence documents are in `docs/releases/`."
+  },
+  {
+    "sourceRoute": "/projects/driftgate",
+    "sourceTitle": "Driftgate — LLM Regression Testing CLI",
+    "heading": "05 / Limitations and next steps",
+    "text": "- Evaluation covers deterministic output contracts only. There is no LLM judge, semantic scoring, or RAG metric, and the JSON and schema assertions check the selected text, not factual accuracy.\n- Live-provider verification is limited. The README records a live Groq run for the v0.3.0 candidate; Anthropic was rejected with HTTP 401 by the configured credential, and Ollama and OpenAI-compatible had no reachable server during that check.\n- There are no external pilot users yet. No third-party repository has run a sustained release gate.\n- Cases are written in YAML only, with no CSV or JSONL import and no native HTML report. CI reports use JSON, Markdown and JUnit."
   },
   {
     "sourceRoute": "/research/insulator-fault-detection",
@@ -156,7 +192,7 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceRoute": "/about",
     "sourceTitle": "About",
     "heading": "Experience: Independent AI Engineer, product builds",
-    "text": "Independent AI Engineer, product builds (Dhaka, remote, May 2026 – Present). Built CareerOS, an AI job-search workspace (Next.js, FastAPI, Azure) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions. Built AURA v0.2.1, an open-source agent runtime in Python (asyncio, Pydantic) where every action passes a governance gate with policy rules, risk scoring and an audit trail, with a DAG task scheduler, session and context managers, and 309 tests."
+    "text": "Independent AI Engineer, product builds (Dhaka, remote, May 2026 – Present). Built CareerOS, an AI job-search workspace (Next.js on Vercel, FastAPI on a VPS) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions. Built AURA v0.2.1, an open-source agent runtime in Python (asyncio, Pydantic) where every action passes a governance gate with policy rules, risk scoring and an audit trail, with a DAG task scheduler, session and context managers, and 309 tests."
   },
   {
     "sourceRoute": "/about",

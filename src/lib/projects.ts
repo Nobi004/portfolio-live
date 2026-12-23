@@ -7,6 +7,8 @@ export const ProjectMetaSchema = z.object({
   tagline: z.string(),
   summary: z.string().max(600),
   role: z.string(),
+  outcome: z.string().max(120).optional(),
+  image: z.string().optional(),
   status: z.enum(["ongoing", "shipped", "research", "archived"]),
   stack: z.array(z.string()),
   featured: z.boolean(),
@@ -18,7 +20,7 @@ export const ProjectMetaSchema = z.object({
 
 export type ProjectMeta = z.infer<typeof ProjectMetaSchema>;
 
-export const PROJECT_SLUGS = ["aura", "document-intelligence", "voice-mind", "careeros"] as const;
+export const PROJECT_SLUGS = ["aura", "document-intelligence", "voice-mind", "careeros", "driftgate"] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 

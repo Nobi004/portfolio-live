@@ -16,7 +16,7 @@ const STAGES = [
 const DETAILS: Record<string, string> = {
   Profile: "Skills, roles, location, and preferences compile into a search strategy.",
   Strategy: "Synonym expansion and keyword optimization from the profile.",
-  Sources: "Remotive, RemoteOK, Wellfound, YC, StartupJobs, and Bangladesh sources, queried with retry and rate limiting.",
+  Sources: "RemoteOK, Remotive, YC, Wellfound, StartupJobs, LinkedIn Bangladesh, Facebook Groups and BDTechJobs, limited to the sources you enable.",
   Normalize: "Divergent source formats mapped into one consistent schema.",
   Dedupe: "Exact hash plus fuzzy similarity; history filtering removes seen roles.",
   Rank: "10-factor weighted scoring blended with freshness, novelty, and preference.",

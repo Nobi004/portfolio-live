@@ -1,0 +1,78 @@
+import { CaseTabs } from "@/components/content/case-tabs";
+
+export const metadata = {
+  slug: "driftgate",
+  title: "Driftgate — LLM Regression Testing CLI",
+  tagline: "Deterministic regression tests for LLM outputs, run from YAML suites before every release.",
+  summary: "Driftgate is a free, open-source Go CLI that checks expected LLM outputs before a release. It runs YAML suites against a model provider or your own HTTP endpoint, then checks each response with deterministic assertions: contains, equals, regex, is_json, json_schema and one_of. Baselines and a composite GitHub Action let teams compare candidate runs and fail a pull request on regressions.",
+  role: "Designed and built the Go CLI, its YAML assertion engine and the composite GitHub Action.",
+  outcome: "v0.2.0 published as the stable release, with native execution verified on five release targets.",
+  status: "ongoing",
+  stack: ["Go", "YAML", "GitHub Actions", "JSON Schema"],
+  featured: true,
+  github: "https://github.com/Nobi004/driftgate",
+  published: true,
+};
+
+<div className="tabs-root">
+
+<CaseTabs tabs={[{ id: "problem", label: "Problem" }, { id: "architecture", label: "Architecture" }, { id: "decisions", label: "Decisions" }, { id: "evidence", label: "Evidence" }, { id: "limitations", label: "Limitations" }]} />
+
+<section id="problem" className="tab-panel tab-default">
+
+## 01 / Problem
+
+A prompt edit or a model swap can change what an AI feature returns without any code failing. Driftgate treats expected outputs as release tests: a team writes the prompt and the checks in a YAML suite, runs it locally or in CI, and gets a clear pass or fail with reports that can be stored with the release.
+
+</section>
+
+<section id="architecture" className="tab-panel">
+
+## 02 / Architecture
+
+Driftgate is a single Go binary with these commands: `init`, `validate`, `run`, `demo`, `baseline accept`, `compare` and `version`. A run follows this pipeline:
+
+1. **Validate the suite.** `driftgate validate` checks the YAML locally, with no API keys or network requests. Unknown fields are rejected in every block.
+2. **Send the prompts.** Each selected test goes to the configured provider (`groq`, `anthropic`, `ollama`, `openai-compatible`, or a generic `http` application endpoint), with timeouts, a concurrency limit, a request ceiling and bounded retries.
+3. **Run the assertions.** Each response is checked by deterministic assertions, and each case is recorded as passed, failed, or errored.
+4. **Write the reports.** `--output` writes a versioned JSON artifact; `--markdown` and `--junit` write human and CI reports.
+5. **Compare with a baseline.** `driftgate compare` or `run --compare` checks the candidate against an accepted baseline. The exit code is the gate: 0 passed, 1 assertion or regression failure, 2 configuration error, 3 provider or runtime error.
+
+</section>
+
+<section id="decisions" className="tab-panel">
+
+## 03 / Engineering decisions
+
+- **Deterministic checks only.** Every assertion is a rule a reviewer can read: a substring, an exact match, a regex, a JSON parse, a JSON Schema, or a value from a fixed list. The trade-off is that semantic quality, such as whether an answer is accurate, is out of scope.
+- **Baselines are promoted explicitly.** `baseline accept` turns a passing live run into a baseline, and the GitHub Action never accepts a candidate as the baseline, so a regression cannot quietly become the new reference.
+- **A suite file cannot read secrets or redirect credentials.** A suite may read only a `DRIFTGATE_` variable into a request header, provider keys are sent only over HTTPS to the provider's own host, and prompt and schema files must sit inside the suite directory. The README recommends never using `pull_request_target` with the action.
+- **Versioned artifacts.** JSON run and comparison artifacts carry schema and hash versions, so a change to the prompt, assertion, target or suite is visible in the comparison rather than silent.
+
+</section>
+
+<section id="evidence" className="tab-panel">
+
+## 04 / Evidence
+
+- **Repository**: [Nobi004/driftgate](https://github.com/Nobi004/driftgate), MIT license.
+- **Stable release**: v0.2.0, published on December 19, 2026, with native execution verified on Linux amd64 and arm64, macOS amd64 and arm64, and Windows amd64 (per the release notes).
+- **Later versions**: v0.3.0-rc.1 is a published prerelease. Later versions are release candidates and are not stable releases.
+- **Offline demo**: `driftgate demo` runs a recorded, no-key demonstration that intentionally shows one candidate regression, using the same assertion, report and comparison code.
+- **Schemas**: run, baseline and comparison JSON schemas are checked in under `docs/schemas/`.
+- **Release evidence**: per-version evidence documents are in `docs/releases/`.
+
+</section>
+
+<section id="limitations" className="tab-panel">
+
+## 05 / Limitations and next steps
+
+- Evaluation covers deterministic output contracts only. There is no LLM judge, semantic scoring, or RAG metric, and the JSON and schema assertions check the selected text, not factual accuracy.
+- Live-provider verification is limited. The README records a live Groq run for the v0.3.0 candidate; Anthropic was rejected with HTTP 401 by the configured credential, and Ollama and OpenAI-compatible had no reachable server during that check.
+- There are no external pilot users yet. No third-party repository has run a sustained release gate.
+- Cases are written in YAML only, with no CSV or JSONL import and no native HTML report. CI reports use JSON, Markdown and JUnit.
+
+</section>
+
+</div>

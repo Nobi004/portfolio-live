@@ -9,7 +9,7 @@
       "place": "Dhaka, remote",
       "dates": "May 2026 – Present",
       "points": [
-        { "text": "Built CareerOS, an AI job-search workspace (Next.js, FastAPI, Azure) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions.", "link": "/projects/careeros" },
+        { "text": "Built CareerOS, an AI job-search workspace (Next.js on Vercel, FastAPI on a VPS) with resume parsing, ATS and skill-gap analysis, job discovery, application tracking and Telegram digests, deployed through GitHub Actions.", "link": "/projects/careeros" },
         { "text": "Built AURA v0.2.1, an open-source agent runtime in Python (asyncio, Pydantic) where every action passes a governance gate with policy rules, risk scoring and an audit trail, with a DAG task scheduler, session and context managers, and 309 tests.", "link": "/projects/aura" }
       ]
     },
