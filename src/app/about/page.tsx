@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { PageShell } from "@/components/layout/page-shell";
@@ -25,6 +26,14 @@ export default function AboutPage() {
     <PageShell>
       <PageHero kicker="Md. Mahmudun Nobi" title="About" />
       <article className="prose-stock">
+        <Image
+          src="/profile.jpg"
+          alt="Portrait of Md. Mahmudun Nobi"
+          width={710}
+          height={710}
+          sizes="(min-width: 640px) 200px, 128px"
+          className="about-photo"
+        />
         <p>{profile.summary}</p>
         <p>
           <strong>{profile.availability}</strong> <Link href="/contact">Get in touch</Link>.
