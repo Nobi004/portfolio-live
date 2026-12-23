@@ -1180,3 +1180,9 @@ body, .surface, .site-header, .ask-panel {
 .section-more {
   margin-top: 1.5rem;
 }
+
+/* Phones: compact launcher, and none on the first screen so it never covers the hero. */
+@media (max-width: 640px) {
+  .ask-launcher-rest { display: none; }
+  .ask-widget[data-at-top="true"] .ask-launcher { visibility: hidden; }
+}
