@@ -26,15 +26,16 @@ export default async function HomePage() {
   return (
     <div className="home">
       <section className="hero home-hero" aria-labelledby="hero-heading">
-        <Image
-          src="/profile.jpg"
-          alt="Portrait of Md. Mahmudun Nobi"
-          width={710}
-          height={710}
-          sizes="(min-width: 900px) 224px, 56px"
-          preload
-          className="hero-photo"
-        />
+        <div className="portrait hero-photo">
+          <Image
+            src="/portrait.webp"
+            alt="Portrait of Md. Mahmudun Nobi"
+            width={960}
+            height={960}
+            sizes="(min-width: 900px) 340px, 104px"
+            preload
+          />
+        </div>
         <p className="hero-kicker mono">Md. Mahmudun Nobi / AI Engineer</p>
         <h1 id="hero-heading">I build AI systems and get them working for real clients.</h1>
         <p className="hero-sub">

@@ -26,14 +26,15 @@ export default function AboutPage() {
     <PageShell>
       <PageHero kicker="Md. Mahmudun Nobi" title="About" />
       <article className="prose-stock">
-        <Image
-          src="/profile.jpg"
-          alt="Portrait of Md. Mahmudun Nobi"
-          width={710}
-          height={710}
-          sizes="(min-width: 640px) 200px, 128px"
-          className="about-photo"
-        />
+        <div className="portrait about-photo">
+          <Image
+            src="/portrait.webp"
+            alt="Portrait of Md. Mahmudun Nobi"
+            width={960}
+            height={960}
+            sizes="(min-width: 640px) 260px, 180px"
+          />
+        </div>
         <p>{profile.summary}</p>
         <p>
           <strong>{profile.availability}</strong> <Link href="/contact">Get in touch</Link>.
