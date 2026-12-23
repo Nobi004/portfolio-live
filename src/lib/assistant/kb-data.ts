@@ -217,5 +217,11 @@ export const KB_CHUNKS: KbChunk[] = [
     "sourceTitle": "About",
     "heading": "Skills",
     "text": "LLM and agents: LangGraph, LangChain, tool calling, multi-step agent workflows, RAG, embeddings, FAISS, ChromaDB, prompt engineering, OpenAI, Claude and Gemini APIs, Ollama. LLM reliability: JSON schema validation, confidence-based routing, human-in-the-loop review, prompt regression testing. Document AI and ML: Tesseract OCR, rule-based field extraction, PyTorch, TensorFlow, scikit-learn, OpenCV. Backend and data: Python, FastAPI, Django REST Framework, Pydantic, PostgreSQL, MongoDB, Next.js, TypeScript. Cloud and ops: AWS EC2, Azure App Service, Docker, GitHub Actions, Linux. Delivery: Requirements to technical scope, architecture documents, client communication in English, budget negotiation, design and code review."
+  },
+  {
+    "sourceRoute": "/contact",
+    "sourceTitle": "Contact",
+    "heading": "Contact links and resume download",
+    "text": "Best way to contact him: email mdmnb435@gmail.com, or use LinkedIn (https://www.linkedin.com/in/nobi004/) or GitHub (https://github.com/Nobi004). All contact links are on the Contact page (/contact). His resume (CV) is a one-page PDF you can download at /resume."
   }
 ];

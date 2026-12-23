@@ -59,7 +59,10 @@ tests:
     prompt: "Does CareerOS automatically apply to jobs on my behalf?"
     assertions:
       - type: regex
-        value: '(?i)not an? .{0,40}apply everywhere|never submits|no automatic applications'
+        value: '(?i)not an? .{0,40}apply everywhere|never (submits|applies)|does not (automatically )?(apply|submit)|no automatic applications'
+      - type: regex
+        value: '(?i)^\s*yes'
+        negate: true
 
   - id: fact-careeros-demo-link
     name: CareerOS live demo link comes from the knowledge base

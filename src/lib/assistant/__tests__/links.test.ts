@@ -5,6 +5,7 @@ describe("assistant answer links", () => {
   it("keeps internal routes", () => {
     expect(toInternalRoute("/projects/aura")).toBe("/projects/aura");
     expect(toInternalRoute("/about")).toBe("/about");
+    expect(toInternalRoute("/resume")).toBe("/resume");
   });
 
   it("reduces invented absolute URLs to the site route", () => {

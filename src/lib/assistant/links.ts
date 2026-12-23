@@ -4,7 +4,7 @@
 // anything else is shown as plain text, so the widget never sends visitors off-site.
 export type Segment = { kind: "text"; text: string } | { kind: "link"; text: string; href: string };
 
-const SITE_ROUTE = /^\/(about|contact|projects|research|writing)(\/[a-z0-9-]+)?\/?$/;
+const SITE_ROUTE = /^\/(about|contact|projects|research|writing|resume)(\/[a-z0-9-]+)?\/?$/;
 
 export function toInternalRoute(href: string): string | null {
   let path = href.trim();

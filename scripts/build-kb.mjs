@@ -79,6 +79,13 @@ for (const job of profile.experience) {
 }
 aboutChunk("Education", profile.education);
 aboutChunk("Skills", profile.skills.map((s) => `${s.group}: ${s.items}.`).join(" "));
+// Contact routes and the resume, so those questions do not hit the fallback.
+chunks.push({
+  sourceRoute: "/contact",
+  sourceTitle: "Contact",
+  heading: "Contact links and resume download",
+  text: "Best way to contact him: email mdmnb435@gmail.com, or use LinkedIn (https://www.linkedin.com/in/nobi004/) or GitHub (https://github.com/Nobi004). All contact links are on the Contact page (/contact). His resume (CV) is a one-page PDF you can download at /resume.",
+});
 
 mkdirSync(path.join(ROOT, "src", "lib", "assistant"), { recursive: true });
 writeFileSync(
