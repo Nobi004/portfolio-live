@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CareerosPipeline } from "@/components/diagrams/careeros-pipeline";
 import { Figure } from "@/components/content/figure";
 import { CareerosStepper } from "@/components/explorers/careeros-stepper";
@@ -10,6 +11,7 @@ export const metadata = {
   summary: "CareerOS helps job seekers find roles in one workspace: search several job sources, see fit scores, get rule-based resume keyword feedback, and track applications. It never applies to jobs for you.",
   role: "Designed and built the backend, frontend, search pipeline, Telegram integration and Docker deployment.",
   outcome: "Live app with a demo account: job search, fit scores, resume checks and application tracking.",
+  image: "/projects/careeros.png",
   status: "shipped",
   stack: ["Python", "FastAPI", "PostgreSQL", "Next.js 14", "Docker", "Telegram"],
   featured: true,
@@ -64,6 +66,29 @@ The search pipeline queries the sources a user enables, normalizes and deduplica
 <section id="evidence" className="tab-panel">
 
 ## 04 / Evidence
+
+<Figure
+  caption="CareerOS Career Home with sample data from the public judge demo account. Real capture of the live app, taken 2026-12-24."
+  note="Sample applications and search stats only."
+>
+  <Image
+    src="/projects/careeros.png"
+    width={1280}
+    height={800}
+    alt="CareerOS Career Home dashboard for the demo account, showing one application in the pipeline, zero interviews and offers, a 0% response rate, search status, and quick stats."
+  />
+</Figure>
+
+<Figure
+  caption="CareerOS public landing page. Real capture of the live site, taken 2026-12-24. Its hero card is an illustrative preview, not the product UI."
+>
+  <Image
+    src="/projects/careeros-landing.png"
+    width={1280}
+    height={800}
+    alt="CareerOS landing page with the headline 'Less searching. More moving forward.', a Start your next chapter button, and an illustrative preview of the Career Home screen."
+  />
+</Figure>
 
 - **Live app:** [careeros-seven-eta.vercel.app](https://careeros-seven-eta.vercel.app). The sign-in page offers a shared demo account with sample data, so no password is needed.
 - **Source:** [Nobi004/Job_apply_agent](https://github.com/Nobi004/Job_apply_agent) (public, MIT).

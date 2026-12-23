@@ -7,6 +7,8 @@ const SECTIONS = { projects: "projects", research: "research", writing: "writing
 
 function cleanBody(raw) {
   return raw
+    // Figure blocks are images and diagrams, not prose.
+    .replace(/<Figure\b[\s\S]*?<\/Figure>/g, "")
     .split("\n")
     .filter(
       (line) =>

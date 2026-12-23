@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { CaseTabs } from "@/components/content/case-tabs";
+import { Figure } from "@/components/content/figure";
 
 export const metadata = {
   slug: "driftgate",
@@ -7,6 +9,7 @@ export const metadata = {
   summary: "Driftgate is a free, open-source Go CLI that checks expected LLM outputs before a release. It runs YAML suites against a model provider or your own HTTP endpoint, then checks each response with deterministic assertions: contains, equals, regex, is_json, json_schema and one_of. Baselines and a composite GitHub Action let teams compare candidate runs and fail a pull request on regressions.",
   role: "Designed and built the Go CLI, its YAML assertion engine and the composite GitHub Action.",
   outcome: "v0.2.0 published as the stable release, with native execution verified on five release targets.",
+  image: "/projects/driftgate-demo.png",
   status: "ongoing",
   stack: ["Go", "YAML", "GitHub Actions", "JSON Schema"],
   featured: true,
@@ -54,6 +57,18 @@ Driftgate is a single Go binary with these commands: `init`, `validate`, `run`, 
 <section id="evidence" className="tab-panel">
 
 ## 04 / Evidence
+
+<Figure
+  caption="Output of `driftgate demo`, the offline recorded demonstration with no API keys. Real output, rendered as an image; captured 2026-12-24."
+  note="Recorded example, not a live model run."
+>
+  <Image
+    src="/projects/driftgate-demo.png"
+    width={680}
+    height={536}
+    alt="Terminal-style text output of driftgate demo: the baseline passes 3 of 3 routing cases, the candidate passes 2 of 3 because the billing ticket case fails, and the comparison result is fail."
+  />
+</Figure>
 
 - **Repository**: [Nobi004/driftgate](https://github.com/Nobi004/driftgate), MIT license.
 - **Stable release**: v0.2.0, published on December 19, 2026, with native execution verified on Linux amd64 and arm64, macOS amd64 and arm64, and Windows amd64 (per the release notes).
