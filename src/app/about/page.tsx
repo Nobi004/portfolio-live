@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { PageShell } from "@/components/layout/page-shell";
+import { DeliverySteps } from "@/components/content/delivery-steps";
 import profile from "@/content/profile.json";
 
 type Job = {
@@ -56,6 +57,9 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+
+        <h2>How I deliver</h2>
+        <DeliverySteps />
 
         <h2>Skills</h2>
         <ul>
