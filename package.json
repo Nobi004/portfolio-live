@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check-content": "node scripts/check-content.mjs",
+    "proof": "node scripts/proof.mjs",
     "prebuild": "node scripts/build-kb.mjs"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.0.3"
