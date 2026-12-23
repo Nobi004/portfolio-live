@@ -37,6 +37,9 @@ export function SiteFooter({ showWriting = false }: { showWriting?: boolean }) {
             <a href="https://www.linkedin.com/in/nobi004/">LinkedIn</a>
           </li>
           <li>
+            <a href="/resume">Resume</a>
+          </li>
+          <li>
             <a href="mailto:mdmnb435@gmail.com">Email</a>
           </li>
         </ul>

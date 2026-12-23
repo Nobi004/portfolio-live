@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { PageShell } from "@/components/layout/page-shell";
-import { getAllPublishedProjectMeta } from "@/lib/projects";
+import { ProjectCard } from "@/components/content/project-card";
+import { getAllPublishedProjectMeta, orderShowcase } from "@/lib/projects";
 
 export default async function ProjectsPage() {
-  const projects = await getAllPublishedProjectMeta();
+  const projects = orderShowcase(await getAllPublishedProjectMeta());
   if (projects.length === 0) {
     return (
       <PageShell>
@@ -19,21 +19,12 @@ export default async function ProjectsPage() {
   return (
     <PageShell>
       <PageHero kicker="Md. Mahmudun Nobi" title="Projects" />
-      <ul className="entry-card-grid">
-        {projects
-          .filter((p) => p.featured)
-          .map((p) => (
-            <li key={p.slug} className="entry-card glass">
-              <Link href={`/projects/${p.slug}`}>
-                <h2>{p.title}</h2>
-              </Link>
-              <p>{p.tagline}</p>
-              <p className="clamp-3">{p.summary}</p>
-              <p className="entry-meta">
-                Status: {p.status} · Role: {p.role}
-              </p>
-            </li>
-          ))}
+      <ul className="project-grid">
+        {projects.map((p) => (
+          <li key={p.slug}>
+            <ProjectCard project={p} headingLevel={2} />
+          </li>
+        ))}
       </ul>
     </PageShell>
   );

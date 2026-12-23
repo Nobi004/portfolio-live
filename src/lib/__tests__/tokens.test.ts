@@ -28,6 +28,12 @@ const PAIRS: Array<[string, string, string]> = [
   ["light violet ink", "#5b21b6", "#f9f6f2"],
   ["dark glass ink", "#eef1f6", "#171e30"],
   ["dark accent", "#7dd3fc", "#171e30"],
+  ["light surface ink", "#1a1d21", "#fdfbf5"],
+  ["light surface secondary", "#4b5563", "#fdfbf5"],
+  ["light surface accent", "#0b5fff", "#fdfbf5"],
+  ["dark surface ink", "#eef1f6", "#161a24"],
+  ["dark surface secondary", "#aab2c0", "#161a24"],
+  ["dark surface accent", "#7dd3fc", "#161a24"],
 ];
 
 describe("design tokens", () => {

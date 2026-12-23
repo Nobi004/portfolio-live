@@ -24,6 +24,13 @@ export const PROJECT_SLUGS = ["aura", "document-intelligence", "voice-mind", "ca
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 
+// Order for the homepage and the projects listing.
+export const SHOWCASE_ORDER = ["careeros", "driftgate", "aura"] as const;
+
+export function orderShowcase(projects: ProjectMeta[]): ProjectMeta[] {
+  return SHOWCASE_ORDER.flatMap((slug) => projects.filter((p) => p.slug === slug));
+}
+
 export async function getProjectMeta(slug: string): Promise<ProjectMeta> {
   if (!(PROJECT_SLUGS as readonly string[]).includes(slug)) {
     throw new Error(`Unknown project slug: ${slug}`);

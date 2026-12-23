@@ -6,19 +6,19 @@ export default function ContactPage() {
     <PageShell>
       <PageHero kicker="Md. Mahmudun Nobi" title="Contact" />
       <article className="prose-stock">
-        <p>
-          The fastest way to reach me is by email:{" "}
-          <a href="mailto:mdmnb435@gmail.com">mdmnb435@gmail.com</a>.
-        </p>
-        <p>
-          You can also find me on <a href="https://github.com/Nobi004">GitHub (@Nobi004)</a>.
-        </p>
-        <ul>
+        <p>The fastest way to reach me is by email.</p>
+        <ul className="contact-list">
           <li>
-            <a href="https://github.com/Nobi004">GitHub</a>
+            Email: <a href="mailto:mdmnb435@gmail.com">mdmnb435@gmail.com</a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/nobi004/">LinkedIn</a>
+            GitHub: <a href="https://github.com/Nobi004">github.com/Nobi004</a>
+          </li>
+          <li>
+            LinkedIn: <a href="https://www.linkedin.com/in/nobi004/">linkedin.com/in/nobi004</a>
+          </li>
+          <li>
+            Resume: <a href="/resume">Download resume</a>
           </li>
         </ul>
       </article>

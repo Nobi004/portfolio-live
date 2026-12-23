@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
 
 export function PageShell({ children }: { children: ReactNode }) {
-  return <div className="page-shell glass">{children}</div>;
+  return <div className="page-shell surface">{children}</div>;
 }

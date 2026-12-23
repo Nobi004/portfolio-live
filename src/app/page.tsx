@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { DeliverySteps } from "@/components/content/delivery-steps";
-import { getAllPublishedProjectMeta } from "@/lib/projects";
+import { ProjectCard } from "@/components/content/project-card";
+import { formatCitation } from "@/lib/citation";
+import { getAllPublishedProjectMeta, orderShowcase } from "@/lib/projects";
 import { getAllPublishedResearchMeta } from "@/lib/research";
 import { getAllPublishedArticleMeta } from "@/lib/writing";
-
-const PROJECT_ORDER = ["careeros", "driftgate", "aura"] as const;
 
 const PROOF_STRIP = [
   { label: "14-person client delivery team", href: "/about" },
@@ -21,10 +20,7 @@ export default async function HomePage() {
     getAllPublishedArticleMeta(),
   ]);
   const hasWriting = articles.length > 0;
-  const orderedProjects = PROJECT_ORDER.flatMap((slug) => {
-    const project = projects.find((p) => p.slug === slug);
-    return project ? [project] : [];
-  });
+  const showcase = orderShowcase(projects);
 
   return (
     <div className="home">
@@ -64,32 +60,17 @@ export default async function HomePage() {
 
       <section className="home-section" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Featured work</h2>
-        <ul className="home-projects">
-          {orderedProjects.map((p) => (
-            <li key={p.slug} className="home-project">
-              <h3>
-                <Link href={`/projects/${p.slug}`}>{p.title}</Link>
-              </h3>
-              <p>{p.outcome ?? p.tagline}</p>
-              {p.image ? (
-                <div className="home-project-image">
-                  <Image
-                    src={p.image}
-                    alt={`Screenshot of ${p.title}`}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
-                </div>
-              ) : null}
-              <ul className="stack-list" aria-label="Stack">
-                {p.stack.slice(0, 4).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-        <p>
+        {/* On phones the three cards scroll sideways (snap), keeping the first screen short. */}
+        <div className="project-scroll" role="region" aria-label="Featured projects">
+          <ul className="project-grid">
+            {showcase.map((p) => (
+              <li key={p.slug}>
+                <ProjectCard project={p} headingLevel={3} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="section-more">
           <Link href="/projects">All projects</Link>
         </p>
       </section>
@@ -107,13 +88,11 @@ export default async function HomePage() {
               <h3>
                 <Link href={`/research/${entry.slug}`}>{entry.title}</Link>
               </h3>
-              <p className="entry-meta">
-                {[entry.venue, entry.year].filter(Boolean).join(" · ")}
-              </p>
+              <p className="entry-meta">{formatCitation(entry.venue, entry.year)}</p>
             </li>
           ))}
         </ul>
-        <p>
+        <p className="section-more">
           <Link href="/research">All research</Link>
         </p>
       </section>

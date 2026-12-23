@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { SystemGlyph } from "@/components/diagrams/system-glyph";
 
@@ -21,15 +21,20 @@ export function SiteHeader({ showWriting = false }: { showWriting?: boolean }) {
   const pathname = usePathname();
   const nav = showWriting ? NAV : NAV.filter((item) => item.href !== "/writing");
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
+  // Escape closes the mobile menu and returns focus to the button that opened it.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open ]);
+  }, [open]);
 
   return (
     <header className="site-header">
@@ -40,6 +45,7 @@ export function SiteHeader({ showWriting = false }: { showWriting?: boolean }) {
         </Link>
         <button
           type="button"
+          ref={menuButton}
           className="menu-button"
           aria-expanded={open}
           aria-controls="primary-navigation"
@@ -63,6 +69,11 @@ export function SiteHeader({ showWriting = false }: { showWriting?: boolean }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href="/resume" className="nav-resume">
+                Resume
+              </a>
+            </li>
           </ul>
         </nav>
         <ThemeToggle />

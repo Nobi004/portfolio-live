@@ -18,7 +18,7 @@ export default async function WritingPage() {
       <PageHero kicker="Md. Mahmudun Nobi" title="Writing" />
       <ul className="entry-card-grid">
         {articles.map((a) => (
-          <li key={a.slug} className="entry-card glass">
+          <li key={a.slug} className="entry-card surface">
             <Link href={`/writing/${a.slug}`}>
               <h2>{a.title}</h2>
             </Link>
