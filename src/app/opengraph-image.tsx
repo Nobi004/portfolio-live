@@ -12,16 +12,19 @@ export default function OgImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "space-between",
           padding: 80,
           background: "#101014",
           color: "#f2f2f0",
         }}
       >
-        <div style={{ fontSize: 32 }}>MD. MAHMUDUN NOBI / AI ENGINEER</div>
-        <div style={{ fontSize: 64, marginTop: 24 }}>
-          Building intelligent systems that work beyond the prototype.
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 30, letterSpacing: 2 }}>MD. MAHMUDUN NOBI / AI ENGINEER</div>
+          <div style={{ fontSize: 68, lineHeight: 1.15, marginTop: 28 }}>
+            I build AI systems and get them working for real clients.
+          </div>
         </div>
+        <div style={{ fontSize: 30, color: "#b9b9b4" }}>Agents · RAG · Document AI · Evals</div>
       </div>
     ),
     { ...size },

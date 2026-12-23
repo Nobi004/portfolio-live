@@ -1078,13 +1078,13 @@ body, .surface, .site-header, .ask-panel {
   column-gap: 0.5rem;
 }
 .home .home-section {
-  padding-block: 2rem;
+  padding-block: 1.25rem;
 }
 .home .home-section h2 {
   margin-bottom: 1rem;
 }
 .home .entry-list > li {
-  padding-block: 1rem;
+  padding-block: 0.75rem;
 }
 @media (min-width: 768px) {
   .home .home-section { padding-block: 3rem; }
@@ -1109,20 +1109,10 @@ body, .surface, .site-header, .ask-panel {
   display: flex;
   min-width: 0;
 }
-/* Phones: featured cards scroll sideways with snap points instead of stacking. */
-@media (max-width: 767px) {
-  .project-scroll {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-  }
-  .project-scroll > .project-grid {
-    display: flex;
-    gap: 1rem;
-  }
-  .project-scroll > .project-grid > li {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
+/* Phones: featured cards stack vertically and drop their media area to keep the first screens short. */
+@media (max-width: 640px) {
+  .project-scroll .project-card-media {
+    display: none;
   }
 }
 .project-card {

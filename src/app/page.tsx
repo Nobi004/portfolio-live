@@ -60,8 +60,8 @@ export default async function HomePage() {
 
       <section className="home-section" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Featured work</h2>
-        {/* On phones the three cards scroll sideways (snap), keeping the first screen short. */}
-        <div className="project-scroll" role="region" aria-label="Featured projects">
+        {/* On phones the cards stack vertically without their media area (see globals.css). */}
+        <div className="project-scroll">
           <ul className="project-grid">
             {showcase.map((p) => (
               <li key={p.slug}>

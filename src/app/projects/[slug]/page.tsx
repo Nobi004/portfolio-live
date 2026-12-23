@@ -17,7 +17,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   try {
     const meta = await getPublishedProjectMeta((await params).slug);
-    return { title: `${meta.title} — Projects`, description: meta.summary };
+    // The root layout template appends "— Md. Mahmudun Nobi".
+    return { title: meta.title, description: meta.summary };
   } catch {
     return { title: "Project not found" };
   }

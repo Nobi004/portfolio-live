@@ -2,9 +2,14 @@ import { NextRequest } from "next/server";
 import { assistantConfig, openRouterKey, openRouterModel } from "@/lib/assistant/config";
 import { KB_CHUNKS } from "@/lib/assistant/kb-data";
 import { buildContext, retrieve } from "@/lib/assistant/kb";
-import { buildMessages } from "@/lib/assistant/prompt";
+import { buildMessages, type ChatTurn } from "@/lib/assistant/prompt";
 import { validateAskRequest } from "@/lib/assistant/validate";
 import { createRateLimiter } from "@/lib/assistant/ratelimit";
+import {
+  FALLBACK_ANSWER,
+  answerFromCompletion,
+  wantsJsonResponse,
+} from "@/lib/assistant/json-mode";
 import { siteUrl } from "@/lib/site";
 
 const limiter = createRateLimiter({
@@ -31,6 +36,48 @@ function clientIp(req: NextRequest): string {
   );
 }
 
+async function jsonAnswer(
+  controller: AbortController,
+  timeout: ReturnType<typeof setTimeout>,
+  context: string,
+  sources: Array<{ title: string; route: string }>,
+  message: string,
+  history: ChatTurn[],
+): Promise<Response> {
+  try {
+    const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        Authorization: `Bearer ${openRouterKey}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": siteUrl,
+        "X-Title": "Portfolio assistant",
+      },
+      body: JSON.stringify({
+        model: openRouterModel,
+        stream: false,
+        max_tokens: assistantConfig.maxOutputTokens,
+        messages: buildMessages([...history, { role: "user", content: message }], context),
+      }),
+    });
+    const answer = upstream.ok
+      ? await upstream.json().then(answerFromCompletion, () => null)
+      : null;
+    if (!answer) {
+      return Response.json(
+        { error: "The assistant is unavailable right now — browse the case studies or get in touch." },
+        { status: 502 },
+      );
+    }
+    return Response.json({ answer, sources });
+  } catch {
+    return Response.json({ error: "The assistant timed out — please try again." }, { status: 504 });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export async function POST(req: NextRequest) {
   let body: unknown;
   try {
@@ -43,6 +90,7 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: validated.error }, { status: 400 });
   }
   const { message, history } = validated;
+  const jsonMode = wantsJsonResponse(body);
 
   const rl = limiter.check(clientIp(req));
   if (!rl.ok) {
@@ -54,10 +102,17 @@ export async function POST(req: NextRequest) {
 
   const { chunks, topScore } = retrieve(message, KB_CHUNKS, assistantConfig.maxChunks);
   if (topScore < assistantConfig.minScore || chunks.length === 0) {
+    if (jsonMode) {
+      return Response.json({
+        answer: FALLBACK_ANSWER,
+        sources: [],
+        fallback: true,
+        suggestions: FALLBACK_SUGGESTIONS,
+      });
+    }
     return Response.json({
       fallback: true,
-      message:
-        "I don't have verified information on that in the public portfolio. Try one of these:",
+      message: FALLBACK_ANSWER,
       suggestions: FALLBACK_SUGGESTIONS,
     });
   }
@@ -80,6 +135,9 @@ export async function POST(req: NextRequest) {
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), assistantConfig.requestTimeoutMs);
+  if (jsonMode) {
+    return jsonAnswer(controller, timeout, context, sources, message, history);
+  }
   let upstream: Response;
   try {
     upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
